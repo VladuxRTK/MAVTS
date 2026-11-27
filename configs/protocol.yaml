@@ -1,0 +1,9 @@
+# Standard unsupervised-VOS training protocol (as in e.g. TMO, WACV 2023):
+# DAVIS 2016 train videos + DUTS saliency images, sampled 25% / 75%.
+# Same total clips per epoch as base.yaml, so the training cost is unchanged.
+# Evaluation: DAVIS16 val (J&F), FBMS test (J), YouTube-Objects (J per class) -> scripts/eval_all.py
+data:
+  samples_per_epoch: 500            # DAVIS clips per epoch (25%)
+  saliency:
+    enabled: true
+    samples_per_epoch: 1500         # DUTS pseudo-clips per epoch (75%)

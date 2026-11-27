@@ -1,0 +1,35 @@
+{
+  "mixer": "mamba",
+  "scan": "bidir",
+  "input_hw": [
+    240,
+    432
+  ],
+  "clip_len": 4,
+  "batch": 1,
+  "amp": "bf16",
+  "fps": 216.68171154235966,
+  "ms_per_frame": 4.615064155077562,
+  "peak_mem_MB": 1278.64990234375,
+  "params": {
+    "stage1": 10208,
+    "stage2": 55552,
+    "stage3": 221696,
+    "mixers": 318976,
+    "fuse": 258304,
+    "attn": 4240,
+    "head": 73921,
+    "smooth": 4,
+    "total": 942901,
+    "mixers_per_stage": [
+      19968,
+      65536,
+      233472
+    ]
+  },
+  "GMACs_per_frame": 44.249280256,
+  "device": "NVIDIA RTX 6000 Ada Generation",
+  "torch": "2.11.0+cu128",
+  "needs_flow": false,
+  "flow_input": false
+}

@@ -1,0 +1,238 @@
+{
+  "aggregate": {
+    "J_mean": 0.28136742970876777,
+    "J_recall": 0.22962814025445974,
+    "J_decay": 0.002227209105994137,
+    "J_frame_mean": 0.19116526404543543,
+    "F_mean": NaN,
+    "F_recall": NaN,
+    "F_decay": NaN,
+    "F_frame_mean": NaN,
+    "JF_mean": NaN,
+    "flicker_err": 0.15621556084481897,
+    "T_self": 0.7582291492238792,
+    "n_sequences": 14
+  },
+  "set": "segtrack",
+  "tag": "segtrack",
+  "eval_cfg": {
+    "root": "/data/SegTrackv2",
+    "split": "test",
+    "flow_root": "/data/SegTrackv2/Flow",
+    "metrics": "J"
+  },
+  "checkpoint": "runs_protocol/conv_spatiotemporal_s0/last.pt",
+  "epoch": 99,
+  "per_sequence": {
+    "bird_of_paradise": {
+      "J": {
+        "mean": 0.2942879279439036,
+        "recall": 0.3163265306122449,
+        "decay": -0.17076772379570987
+      },
+      "F": {
+        "mean": NaN,
+        "recall": NaN,
+        "decay": NaN
+      },
+      "flicker_err": 0.16864493809876463,
+      "T_self": 0.7351249986469549,
+      "n_frames": 98
+    },
+    "birdfall": {
+      "J": {
+        "mean": 0.008373962874831546,
+        "recall": 0.0,
+        "decay": -0.00939676880058387
+      },
+      "F": {
+        "mean": NaN,
+        "recall": NaN,
+        "decay": NaN
+      },
+      "flicker_err": 0.2814240666530187,
+      "T_self": 0.8770313465723263,
+      "n_frames": 30
+    },
+    "bmx": {
+      "J": {
+        "mean": 0.4095481047100737,
+        "recall": 0.027777777777777776,
+        "decay": 0.07939681347336502
+      },
+      "F": {
+        "mean": NaN,
+        "recall": NaN,
+        "decay": NaN
+      },
+      "flicker_err": 0.13900222508955684,
+      "T_self": 0.791744524818498,
+      "n_frames": 36
+    },
+    "cheetah": {
+      "J": {
+        "mean": 0.4658185482880004,
+        "recall": 0.6206896551724138,
+        "decay": -0.5054764469975904
+      },
+      "F": {
+        "mean": NaN,
+        "recall": NaN,
+        "decay": NaN
+      },
+      "flicker_err": 0.07590792053234752,
+      "T_self": 0.5419059120257923,
+      "n_frames": 29
+    },
+    "drift": {
+      "J": {
+        "mean": 0.13810360909177863,
+        "recall": 0.0,
+        "decay": 0.03995797161157766
+      },
+      "F": {
+        "mean": NaN,
+        "recall": NaN,
+        "decay": NaN
+      },
+      "flicker_err": 0.060002638606108036,
+      "T_self": 0.9780439994753642,
+      "n_frames": 74
+    },
+    "frog": {
+      "J": {
+        "mean": 0.1759311498626901,
+        "recall": 0.0,
+        "decay": 0.07437771412952843
+      },
+      "F": {
+        "mean": NaN,
+        "recall": NaN,
+        "decay": NaN
+      },
+      "flicker_err": 0.20011332611658017,
+      "T_self": 0.7025895759055095,
+      "n_frames": 279
+    },
+    "girl": {
+      "J": {
+        "mean": 0.6484726466453973,
+        "recall": 1.0,
+        "decay": 0.08061948047909573
+      },
+      "F": {
+        "mean": NaN,
+        "recall": NaN,
+        "decay": NaN
+      },
+      "flicker_err": 0.04804622660619767,
+      "T_self": 0.734619169629346,
+      "n_frames": 21
+    },
+    "hummingbird": {
+      "J": {
+        "mean": 0.2734725883622388,
+        "recall": 0.0,
+        "decay": -0.026657710920472644
+      },
+      "F": {
+        "mean": NaN,
+        "recall": NaN,
+        "decay": NaN
+      },
+      "flicker_err": 0.09501340158207985,
+      "T_self": 0.5961786698494171,
+      "n_frames": 29
+    },
+    "monkey": {
+      "J": {
+        "mean": 0.7182119773318935,
+        "recall": 1.0,
+        "decay": -0.04529938638091047
+      },
+      "F": {
+        "mean": NaN,
+        "recall": NaN,
+        "decay": NaN
+      },
+      "flicker_err": 0.04898562172018007,
+      "T_self": 0.7166929660641684,
+      "n_frames": 31
+    },
+    "monkeydog": {
+      "J": {
+        "mean": 0.04070265294191525,
+        "recall": 0.0,
+        "decay": 0.05239615187688278
+      },
+      "F": {
+        "mean": NaN,
+        "recall": NaN,
+        "decay": NaN
+      },
+      "flicker_err": 0.342857428780522,
+      "T_self": 0.9736000397776985,
+      "n_frames": 71
+    },
+    "parachute": {
+      "J": {
+        "mean": 0.039690718087835086,
+        "recall": 0.0,
+        "decay": -0.040342107762654705
+      },
+      "F": {
+        "mean": NaN,
+        "recall": NaN,
+        "decay": NaN
+      },
+      "flicker_err": 0.08975383686872193,
+      "T_self": 0.9174084296281002,
+      "n_frames": 51
+    },
+    "penguin": {
+      "J": {
+        "mean": 0.27533450534466253,
+        "recall": 0.0,
+        "decay": 0.11665792277976494
+      },
+      "F": {
+        "mean": NaN,
+        "recall": NaN,
+        "decay": NaN
+      },
+      "flicker_err": 0.22370536811427985,
+      "T_self": 0.7591784847301803,
+      "n_frames": 42
+    },
+    "soldier": {
+      "J": {
+        "mean": 0.392408032181081,
+        "recall": 0.25,
+        "decay": 0.37186488532465783
+      },
+      "F": {
+        "mean": NaN,
+        "recall": NaN,
+        "decay": NaN
+      },
+      "flicker_err": 0.1894340749480804,
+      "T_self": 0.6321754895026311,
+      "n_frames": 32
+    },
+    "worm": {
+      "J": {
+        "mean": 0.058787592256448175,
+        "recall": 0.0,
+        "decay": 0.013850132466967521
+      },
+      "F": {
+        "mean": NaN,
+        "recall": NaN,
+        "decay": NaN
+      },
+      "flicker_err": 0.22412677811102807,
+      "T_self": 0.6589144825083207,
+      "n_frames": 243
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "mixer": "lti",
+  "scan": "spatiotemporal",
+  "input_hw": [
+    240,
+    432
+  ],
+  "clip_len": 4,
+  "batch": 1,
+  "amp": "bf16",
+  "fps": 317.21077477378356,
+  "ms_per_frame": 3.1524780351901427,
+  "peak_mem_MB": 1277.94482421875,
+  "params": {
+    "stage1": 10208,
+    "stage2": 55552,
+    "stage3": 221696,
+    "mixers": 154560,
+    "fuse": 258304,
+    "attn": 4240,
+    "head": 73921,
+    "smooth": 4,
+    "total": 778485,
+    "mixers_per_stage": [
+      9792,
+      31872,
+      112896
+    ]
+  },
+  "GMACs_per_frame": 40.831987456,
+  "device": "NVIDIA RTX 6000 Ada Generation",
+  "torch": "2.11.0+cu128",
+  "needs_flow": false,
+  "flow_input": false
+}

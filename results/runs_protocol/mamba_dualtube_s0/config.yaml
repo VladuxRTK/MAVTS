@@ -1,0 +1,100 @@
+data:
+  root: /data/DAVIS
+  train_split: train
+  val_split: val
+  train_split_file: null
+  size:
+  - 240
+  - 432
+  clip_len: 4
+  max_stride: 3
+  samples_per_epoch: 500
+  num_workers: 8
+  flow_root: /data/DAVIS/Flow
+  aug:
+    scale:
+    - 1.0
+    - 1.3
+    hflip: 0.5
+    color: 0.2
+  saliency:
+    enabled: true
+    image_dir:
+    - /data/DUTS/DUTS-TR/DUTS-TR-Image
+    - /data/DUTS/DUTS-TE/DUTS-TE-Image
+    mask_dir:
+    - /data/DUTS/DUTS-TR/DUTS-TR-Mask
+    - /data/DUTS/DUTS-TE/DUTS-TE-Mask
+    samples_per_epoch: 1500
+model:
+  mixer: mamba
+  scan: dualtube
+  mixer_stages:
+  - 1
+  - 2
+  - 3
+  channels:
+  - 32
+  - 64
+  - 128
+  fusion_channels: 128
+  head_channels: 64
+  d_state: 16
+  d_conv: 4
+  expand: 2
+  bidirectional: false
+  mixer_dropout: 0.1
+  residual: true
+  post_bn: true
+  attn_window: 7
+  seq_conv_kernel: 9
+  seq_attn_window: 196
+  flow_input: false
+  flow_input_scale: 10.0
+  channel_attention: true
+  temporal_smoothing: true
+  smooth_kernel: 3
+  mamba_impl: auto
+loss:
+  bce: 1.0
+  dice: 1.0
+  temporal: 0.0
+  pos_weight: null
+train:
+  epochs: 100
+  batch_size: 8
+  grad_accum: 1
+  lr: 0.001
+  min_lr: 1.0e-05
+  weight_decay: 0.01
+  warmup_epochs: 3
+  grad_clip: 1.0
+  amp: bf16
+  seed: 0
+  eval_every: 5
+  log_every: 50
+  out_dir: runs_protocol
+  run_name: null
+  channels_last: false
+eval_sets:
+  davis16:
+    root: /data/DAVIS
+    split: val
+    flow_root: /data/DAVIS/Flow
+    metrics: JF
+  fbms:
+    root: /data/FBMS
+    split: test
+    flow_root: /data/FBMS/Flow
+    metrics: J
+  ytobj:
+    root: /data/YTO
+    split: test
+    flow_root: /data/YTO/Flow
+    metrics: J
+    group_sep: __
+eval:
+  clip_len: 8
+  overlap: 2
+  exclude_first_last: false
+  amp: bf16

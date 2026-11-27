@@ -1,0 +1,39 @@
+{
+  "mixer": "mamba",
+  "scan": "trajectory",
+  "input_hw": [
+    240,
+    432
+  ],
+  "clip_len": 4,
+  "batch": 1,
+  "amp": "bf16",
+  "fps": 287.4703323066269,
+  "ms_per_frame": 3.4786198352230713,
+  "peak_mem_MB": 1284.404296875,
+  "params": {
+    "stage1": 10208,
+    "stage2": 55552,
+    "stage3": 221696,
+    "mixers": 159936,
+    "fuse": 258304,
+    "attn": 4240,
+    "head": 73921,
+    "smooth": 4,
+    "total": 783861,
+    "mixers_per_stage": [
+      10048,
+      32896,
+      116992
+    ]
+  },
+  "GMACs_per_frame": 41.283202816,
+  "device": "NVIDIA RTX 6000 Ada Generation",
+  "torch": "2.11.0+cu128",
+  "needs_flow": true,
+  "flow_input": false,
+  "flow_ms_per_frame": 5.357292471512097,
+  "flow_model": "raft_large",
+  "ms_per_frame_incl_flow": 8.835912306735167,
+  "fps_incl_flow": 113.17450482591941
+}
