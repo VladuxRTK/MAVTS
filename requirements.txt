@@ -1,0 +1,10 @@
+# PyTorch: install first from pytorch.org with the CUDA build matching your driver, e.g.
+#   pip install torch --index-url https://download.pytorch.org/whl/cu124
+numpy
+pillow
+pyyaml
+scipy
+opencv-python-headless
+# torchvision (RAFT optical flow): install TOGETHER with torch from the same index, see README
+# Mamba CUDA kernels (Linux + NVIDIA only; install AFTER torch):
+#   pip install causal-conv1d mamba-ssm --no-build-isolation

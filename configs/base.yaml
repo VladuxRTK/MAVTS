@@ -1,0 +1,87 @@
+# MAVTS -- base configuration. Every key can be overridden from the command line:
+#   python train.py --config configs/base.yaml --set model.mixer=conv train.seed=1
+
+data:
+  root: /data/DAVIS                 # DAVIS 2016 root (JPEGImages/480p, Annotations/480p, ImageSets)
+  train_split: train
+  val_split: val
+  train_split_file: null            # optional explicit list of training sequences
+  size: [240, 432]                  # network input (H, W); multiple of 4. Metrics use original 480p masks.
+  clip_len: 4                       # frames per training clip
+  max_stride: 3                     # random temporal stride 1..max_stride
+  samples_per_epoch: 2000           # random clips per "epoch"
+  num_workers: 8
+  flow_root: null                   # e.g. /data/DAVIS/Flow (scripts/compute_flow.py); needed for trajectory / flow_input
+  aug: {scale: [1.0, 1.3], hflip: 0.5, color: 0.2}
+  saliency:                         # static saliency images as pseudo-clips (configs/protocol.yaml turns it on)
+    enabled: false
+    image_dir: [/data/DUTS/DUTS-TR/DUTS-TR-Image, /data/DUTS/DUTS-TE/DUTS-TE-Image]
+    mask_dir: [/data/DUTS/DUTS-TR/DUTS-TR-Mask, /data/DUTS/DUTS-TE/DUTS-TE-Mask]
+    samples_per_epoch: 1000
+
+model:
+  mixer: mamba                      # mamba | identity | conv | attention
+  scan: spatiotemporal              # spatiotemporal | spatial | tube | trajectory
+  mixer_stages: [1, 2, 3]
+  channels: [32, 64, 128]
+  fusion_channels: 128
+  head_channels: 64
+  d_state: 16
+  d_conv: 4
+  expand: 2
+  bidirectional: false
+  mixer_dropout: 0.1
+  residual: true
+  post_bn: true
+  attn_window: 7                    # 3D window (spatiotemporal / spatial scans)
+  seq_conv_kernel: 9                # 1D conv kernel along tube / trajectory sequences
+  seq_attn_window: 196              # 1D attention window along tube / trajectory sequences
+  flow_input: false                 # concat flow to RGB (control for the trajectory scan)
+  flow_input_scale: 10.0
+  channel_attention: true
+  temporal_smoothing: true
+  smooth_kernel: 3
+  mamba_impl: auto                  # auto | cuda | ref  (ref = slow pure-PyTorch, tests only)
+  backbone: none                    # none (small encoder from scratch) | resnet18 (ImageNet pre-trained)
+  backbone_pretrained: true
+
+loss:
+  bce: 1.0
+  dice: 1.0
+  temporal: 0.0                     # set e.g. 0.5 for the temporal-loss ablation
+  pos_weight: null
+
+train:
+  epochs: 100
+  batch_size: 8                     # A6000: 8; RTX 3070 8GB: 2-4 (see README)
+  grad_accum: 1
+  lr: 1.0e-3
+  min_lr: 1.0e-5
+  weight_decay: 0.01
+  warmup_epochs: 3
+  grad_clip: 1.0
+  amp: bf16                         # bf16 | fp16 | none  (Ampere supports bf16)
+  seed: 0
+  eval_every: 5
+  log_every: 50
+  out_dir: runs
+  run_name: null                    # default: <mixer>_<scan>_s<seed>
+  channels_last: false
+  backbone_lr_mult: 0.1             # lr multiplier of a pre-trained backbone (model.backbone != none)
+  var_clip: null                    # e.g. [2, 4, 8] (needs data.clip_len: 8): variable training clip length
+  frames_per_step: 32               # with var_clip: clips per step = frames_per_step / T
+
+# cross-dataset evaluation (scripts/eval_all.py). Sets whose root does not exist are skipped.
+#   metrics: JF = J and F (DAVIS), J = region similarity only (FBMS, YouTube-Objects protocol)
+#   group_sep: class separator in sequence names -> class-averaged J (YouTube-Objects)
+eval_sets:
+  davis16: {root: /data/DAVIS, split: val, flow_root: /data/DAVIS/Flow, metrics: JF}
+  fbms:    {root: /data/FBMS, split: test, flow_root: /data/FBMS/Flow, metrics: J}
+  ytobj:   {root: /data/YTO, split: test, flow_root: /data/YTO/Flow, metrics: J, group_sep: "__"}
+  segtrack: {root: /data/SegTrackv2, split: test, flow_root: /data/SegTrackv2/Flow, metrics: J}
+
+eval:
+  clip_len: 8
+  overlap: 2
+  exclude_first_last: false
+  amp: bf16
